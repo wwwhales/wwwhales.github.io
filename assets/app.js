@@ -184,9 +184,9 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
       const destination=volume?t('Volume contents','当卷目录'):t('Issue contents','当期目录');
       const month=t(new Date(e.date.slice(0,7)+'-01T00:00:00Z').toLocaleString('en-US',{month:'short',timeZone:'UTC'}),Number(e.date.slice(5,7))+'月');
       const name=[p.journal,date(e.date,true),e.issue,study?label:'',destination].filter(Boolean).join(' · ');
-      return `<a class="issue issue-link" data-cover="${esc(p.id)}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)}" title="${esc(name)}">
-        <time datetime="${esc(e.date.slice(0,7))}"><strong>${month}</strong><small>${esc(e.date.slice(0,4))}</small></time>
-        <span>${label}${icon('external')}</span></a>`;
+      return `<a class="issue issue-link" data-cover="${esc(p.id)}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" title="${esc(name)}">
+        <time datetime="${esc(e.date.slice(0,7))}"><strong>${month}</strong> <small>${esc(e.date.slice(0,4))}</small></time>
+        <span>${label}${icon('external')}</span><i class="sr"> · ${esc(p.journal)} · ${esc(e.issue)}${study?' · '+destination:''}</i></a>`;
     }
     const alt = `${p.journal} · ${date(e.date,true)} · ${coverLabel(p)}`;
     const img = `<img src="./${esc(e.asset)}" alt="${esc(alt)}" width="${e.width}" height="${e.height}" decoding="async">`;
