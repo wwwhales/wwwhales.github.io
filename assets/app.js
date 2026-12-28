@@ -53,6 +53,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
   const icons = {
     arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
     external:'<path d="M6 18 18 6M7 6h11v11"/>',
+    info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.35"/>',
     back:'<path d="M20 12H5m6 6-6-6 6-6"/>',
     chevron:'<path d="m5 9 7 7 7-7"/>',
     mail:'<rect x="2" y="4.5" width="20" height="15" rx="1.6"/><path d="m3 6 9 7 9-7"/>',
@@ -175,23 +176,38 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     if (kind==='volume') return t('Volume art','当卷刊图');
     return kind==='cover-study'? t('Cover study','封面研究') : t('Issue cover','当期封面');
   }
+  const missingCovers=new Set();
+  function issueContents(e) {
+    return e.kind==='volume'?t('Volume contents','当卷目录'):t('Issue contents','当期目录');
+  }
+  function imageCredit(e) {
+    const row=(label,value)=>`<dt>${label}</dt><dd lang="en">${esc(value)}</dd>`;
+    const source=e.source ? ext(e.source,esc(e.credit)+icon('external')) : esc(e.credit);
+    return `<dl class="art-credit">
+      <dt>${t('Image source','图片来源')}</dt><dd lang="en">${source}</dd>
+      ${e.artist?row(t('Artwork','图像作者'),e.artist):''}
+      ${e.designer?row(t('Cover design','封面设计'),e.designer):''}
+    </dl>`;
+  }
   function issueImage(p,modal=false) {
     const e = publicationImage(p);
     if (!e) return '';
-    if(e.linkOnly) {
+    if(!e.asset || missingCovers.has(p.id)) {
       const volume=e.kind==='volume', study=e.kind==='cover-study';
       const label=study?t('Cover study','封面研究'):volume?t('Volume','当卷目录'):t('Issue','当期目录');
-      const destination=volume?t('Volume contents','当卷目录'):t('Issue contents','当期目录');
+      const destination=issueContents(e);
       const month=t(new Date(e.date.slice(0,7)+'-01T00:00:00Z').toLocaleString('en-US',{month:'short',timeZone:'UTC'}),Number(e.date.slice(5,7))+'月');
       const name=[p.journal,date(e.date,true),e.issue,study?label:'',destination].filter(Boolean).join(' · ');
       return `<a class="issue issue-link" data-cover="${esc(p.id)}" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer" title="${esc(name)}">
         <time datetime="${esc(e.date.slice(0,7))}"><strong>${month}</strong> <small>${esc(e.date.slice(0,4))}</small></time>
         <span>${label}${icon('external')}</span><i class="sr"> · ${esc(p.journal)} · ${esc(e.issue)}${study?' · '+destination:''}</i></a>`;
     }
-    const alt = `${p.journal} · ${date(e.date,true)} · ${coverLabel(p)}`;
+    const label=coverLabel(p);
+    const alt = `${p.journal} · ${date(e.date,true)} · ${e.issue} · ${label}`;
+    const help=t('View image credits and publication details','查看图片来源及卷期信息');
     const img = `<img src="./${esc(e.asset)}" alt="${esc(alt)}" width="${e.width}" height="${e.height}" decoding="async">`;
-    return modal ? img : `<button type="button" class="issue" data-cover="${p.id}" aria-haspopup="dialog" aria-controls="issue-dialog" aria-label="${t('Enlarge','放大查看')} ${esc(alt)}">
-      ${img}<span>${coverLabel(p)}<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6.7" cy="6.7" r="4.7"/><path d="m10.2 10.2 4 4M4.3 6.7H9m-2.3-2.4V9"/></svg></span></button>`;
+    return modal ? img : `<button type="button" class="issue" data-cover="${esc(p.id)}" aria-haspopup="dialog" aria-controls="issue-dialog" title="${help} · ${esc(e.credit)}" aria-label="${label} · ${esc(p.journal)} · ${date(e.date,true)} · ${esc(e.issue)} · ${help}">
+      ${img}<span>${label}${icon('info')}</span></button>`;
   }
   function openCover(p) {
     const e=publicationImage(p);
@@ -199,17 +215,21 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     const d=$('#issue-dialog');
     d.setAttribute('aria-labelledby','issue-title');
     d.innerHTML=`<form method="dialog"><button class="close-reader" aria-label="${t('Close','关闭')}">×</button></form>
-      <div class="issue-display${e.width<250?' from-thumb':''}"${editionAttr(p)}>
+      <div class="issue-display${e.kind!=='article'?' from-thumb':''}"${editionAttr(p)}>
         ${issueImage(p,true)}
         <div class="caption">
-          <p class="category">${coverLabel(p)}</p>
-          <h2 id="issue-title" lang="en">${esc(p.journal)}</h2>
-          <div class="stamp">${date(e.date)}${dot}${esc(e.issue)}</div>
-          ${e.title?`<h3 lang="en">${esc(e.title)}</h3>`:''}
-          <p>${esc(field(e,'caption'))}</p>
-          <p class="art-credit" lang="en">${esc(e.credit)}</p>
-          <div class="actions">${ext(e.url,(e.kind==='volume'?t('Volume contents','当卷目录'):t('Issue contents','当期目录'))+icon('external'))}
-            ${e.license?ext(e.license,'CC BY 4.0'+icon('external')):''}${e.source?ext(e.source,t('Cover source','封面来源')+icon('external')):''}${doiLink(p)}</div>
+          <div class="issue-heading">
+            <p class="category">${coverLabel(p)}</p>
+            <h2 id="issue-title" lang="en">${esc(p.journal)}</h2>
+            <div class="stamp">${date(e.date)}${dot}${esc(e.issue)}</div>
+          </div>
+          ${imageCredit(e)}
+          <div class="issue-context">
+            ${e.title?`<h3 lang="en">${esc(e.title)}</h3>`:''}
+            <p>${esc(field(e,'caption'))}</p>
+          </div>
+          <div class="actions">${ext(e.url,issueContents(e)+icon('external'))}
+            ${e.license?ext(e.license,'CC BY 4.0'+icon('external')):''}${doiLink(p)}</div>
         </div>
       </div>`;
     d.showModal(); d.scrollTop=0;
@@ -857,7 +877,8 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
             ${p.detail ? `<dt>${t('Year and issue','年份与卷期')}</dt><dd>${p.year} · ${esc(p.detail)}</dd>` : ''}
             ${p.online ? `<dt>${t('Published online','在线发表')}</dt><dd>${date(p.online)}</dd>` : ''}
             ${p.print_date ? `<dt>${t('Issue date','卷期日期')}</dt><dd>${date(p.print_date)}</dd>` : ''}
-            ${illustrated?.linkOnly ? `<dt>${t('Journal','原刊')}</dt><dd>${ext(illustrated.url,(illustrated.kind==='volume'?t('Volume contents','当卷目录'):t('Issue contents','当期目录'))+icon('external'))}${illustrated.source?dot+ext(illustrated.source,t('Cover source','封面来源')+icon('external')):''}</dd>` : ''}
+            ${illustrated ? `<dt>${t('Journal issue','原刊')}</dt><dd>${ext(illustrated.url,issueContents(illustrated)+icon('external'))}</dd>
+              <dt>${t('Image source','图片来源')}</dt><dd class="image-origin">${ext(illustrated.source||'https://doi.org/'+p.doi,`<span lang="en">${esc(illustrated.credit)}</span>`+icon('external'))}${illustrated.license?dot+ext(illustrated.license,'CC BY 4.0'+icon('external')):''}</dd>` : ''}
             ${p.scholar_url ? `<dt>Google Scholar</dt>
               <dd>${ext(p.scholar_url,t('Record','学术记录')+icon('external'))}${p.cites ? dot + ext(p.cited_by_url,t('Cited by ','被引 ')+count(p.cites)) + `<span class="metric-date">${dot}<time datetime="${db.scholar.retrieved}">${date(db.scholar.retrieved)}</time></span>` : ''}</dd>` : ''}
             ${metric && p.tier!=='abstract' ? `<dt>${responsive(t('Journal Impact Factor','期刊影响因子')+' · '+jif.year, t(`<abbr title="Journal Impact Factor">JIF</abbr> ${jif.year}`, jif.year+' 影响因子'))}</dt><dd>${ext(jif.urls[p.journal],metric.toFixed(1)+icon('external'))} · ${ext(jif.source,'JCR '+jif.edition)}</dd>` : ''}
@@ -1478,6 +1499,15 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     });
     const reader=$('#issue-dialog');
     let opener;
+    // Preserve the issue link even on a partial download or a stale asset cache.
+    main.addEventListener('error',event=>{
+      if(!event.target.matches?.('button[data-cover] img')) return;
+      const button=event.target.closest('button[data-cover]');
+      const p=byID[button.dataset.cover];
+      if(!p || !button.isConnected) return;
+      missingCovers.add(p.id);
+      button.outerHTML=issueImage(p);
+    },true);
     main.addEventListener('click',e=>{
       const control=e.target.closest('button[data-cover]');
       if (!control) return;
@@ -1550,7 +1580,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     window.addEventListener('hashchange',historyChange);
     render({restore:true});
   }
-  fetch('./data/site.json').then(r=>{
+  fetch('./data/site.json?v=20261228-covers').then(r=>{
     if (!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
   }).then(init).catch(error=>{

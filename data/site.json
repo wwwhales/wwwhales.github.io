@@ -2877,26 +2877,36 @@
       "date": "2026-11",
       "issue": "32 (11)",
       "url": "https://www.nature.com/nm/volumes/32/issues/11",
-      "credit": "Lindsay Neuert · Cover design by Marina Corral Spence · Nature Medicine",
+      "credit": "Nature Medicine · Springer Nature",
       "edition": "medicine",
       "kind": "issue",
-      "caption_zh": "本期封面介绍 Fillingim 等人关于全球疼痛分布的研究。王智博等人的认知韧性论文刊于本期，并获 Nature「Research Highlight」栏目报道。",
-      "caption_en": "The cover features research by Fillingim and colleagues on global pain patterns. The article by Wang and colleagues appeared in this issue and was featured in a Nature Research Highlight.",
+      "caption_zh": "本期封面以不同年龄的人物呈现 Fillingim 等人对全球疼痛分布的研究。王智博等人的认知韧性研究发表于同一期，并获 Nature 的 Research Highlight 栏目报道。",
+      "caption_en": "Figures of different ages illustrate the study of global pain patterns by Fillingim and colleagues. The study of cognitive resilience by Wang and colleagues appeared in the same issue and was featured in a Nature Research Highlight.",
       "title": "Global patterns of pain",
-      "linkOnly": true
+      "asset": "assets/editions/nature-medicine-32-11-thumb.webp",
+      "width": 216,
+      "height": 288,
+      "source": "https://media.springernature.com/full/springer-static/cover-hires/journal/41591/32/11",
+      "artist": "Lindsay Neuert",
+      "designer": "Marina Corral Spence"
     },
     "aging": {
       "doi": "10.1038/s43587-026-01267-z",
       "date": "2026-12",
       "issue": "6 (12)",
       "url": "https://www.nature.com/nataging/volumes/6/issues/12",
-      "credit": "Xiaomo Wang & Xinyue Hu, August Fireflies Technology Co., Ltd. · Cover design by Lauren Snape · Nature Aging",
+      "credit": "Nature Aging · Springer Nature",
       "edition": "aging",
       "kind": "cover-study",
       "caption_zh": "本期封面以两条清晰度不同的胶片，呈现王智博等人关于记忆韧性与蛋白质特征的研究。同一期还刊有王智博和贾建平撰写的 Research Briefing。",
       "caption_en": "Two filmstrips illustrate the study by Wang and colleagues on proteins associated with memory resilience. The same issue includes a Research Briefing by Zhibo Wang and Jianping Jia.",
       "title": "Protein signatures of memory resilience",
-      "linkOnly": true
+      "asset": "assets/editions/nature-aging-6-12-thumb.webp",
+      "width": 216,
+      "height": 287,
+      "source": "https://media.springernature.com/w440/springer-static/cover-hires/journal/43587/6/12?q=95",
+      "artist": "Xiaomo Wang & Xinyue Hu, August Fireflies Technology Co., Ltd.",
+      "designer": "Lauren Snape"
     },
     "crm": {
       "doi": "10.1016/j.xcrm.2025.102031",
@@ -2907,9 +2917,11 @@
       "credit": "Cell Press · Cell Reports Medicine",
       "edition": "cell",
       "kind": "issue",
-      "caption_zh": "这是 Cell Reports Medicine 创刊五周年纪念封面。王智博等人的脑脊液蛋白组学论文刊于本期，文章号为 102031。",
-      "caption_en": "This cover marks the fifth anniversary of Cell Reports Medicine. The study of cerebrospinal fluid proteomics by Wang and colleagues appeared in this issue as article 102031.",
-      "linkOnly": true
+      "caption_zh": "封面用历期刊图拼成数字 5，纪念 Cell Reports Medicine 创刊五周年。王智博等人的脑脊液蛋白组学研究发表于本期，文章号为 102031。",
+      "caption_en": "Past covers form the number 5 to mark the fifth anniversary of Cell Reports Medicine. The study of cerebrospinal fluid proteomics by Wang and colleagues appeared in this issue as article 102031.",
+      "asset": "assets/editions/cell-reports-medicine-6-4-thumb.webp",
+      "width": 216,
+      "height": 289
     },
     "diabetes": {
       "doi": "10.1016/j.jare.2025.08.012",
@@ -2919,9 +2931,12 @@
       "credit": "Journal of Advanced Research · ScienceDirect",
       "edition": "jar",
       "kind": "volume",
-      "caption_zh": "王智博等人关于 2 型糖尿病人群痴呆风险的研究刊于这一卷第 727–740 页。",
-      "caption_en": "The article by Wang and colleagues on dementia risk in type 2 diabetes appears on pages 727–740.",
-      "linkOnly": true
+      "caption_zh": "图为 ScienceDirect 第 83 卷目录所示的刊图。王智博等人关于 2 型糖尿病人群痴呆风险的研究刊于本卷第 727–740 页。",
+      "caption_en": "This journal image appears in the ScienceDirect listing for volume 83. The study by Wang and colleagues on dementia risk in type 2 diabetes appears on pages 727–740.",
+      "asset": "assets/editions/advanced-research-83-thumb.webp",
+      "width": 149,
+      "height": 200,
+      "source": "https://ars.els-cdn.com/content/image/1-s2.0-S2090123226X20033-cov200h.gif"
     },
     "atn": {
       "doi": "10.1002/alz.13413",
@@ -2933,7 +2948,10 @@
       "kind": "issue",
       "caption_zh": "王智博等人关于 PET、脑脊液及血浆 A/T/N 分型与尸检神经病理的论文刊于本期第 4421–4435 页。",
       "caption_en": "The study by Wang and colleagues on A/T/N profiles and neuropathology at autopsy appears on pages 4421–4435 of this issue.",
-      "linkOnly": true
+      "asset": "assets/editions/alz-19-10-thumb.webp",
+      "width": 114,
+      "height": 150,
+      "source": "https://alz-journals.onlinelibrary.wiley.com/cms/asset/df30eac8-e48a-4f62-97f5-e63339bf2b87/alz.v19.10.cover.gif"
     },
     "autopsy": {
       "doi": "10.1002/alz.12997",
@@ -2945,7 +2963,10 @@
       "kind": "issue",
       "caption_zh": "王智博等人关于生前生物标志物预测尸检神经病理的论文刊于本期第 3613–3624 页。",
       "caption_en": "The study by Wang and colleagues on biomarkers measured before death and neuropathology at autopsy appears on pages 3613–3624 of this issue.",
-      "linkOnly": true
+      "asset": "assets/editions/alz-19-8-thumb.webp",
+      "width": 114,
+      "height": 150,
+      "source": "https://alz-journals.onlinelibrary.wiley.com/cms/asset/9981b26d-d418-4bde-9f03-9c21fc662fdd/alz.v19.8.cover.gif"
     },
     "il3": {
       "doi": "10.1186/s12974-022-02679-5",
