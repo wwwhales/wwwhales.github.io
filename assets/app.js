@@ -128,7 +128,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
   const navItems = () => [
     ['',t('Home','首页')],['papers/all',t('Publications','论文')],['research',t('Research','研究方向')],
     ['coverage',t('Coverage','报道与解读')],['journey',t('Conferences','学术会议')],
-    ['record',t('About','个人履历')],['contact',t('Contact','联系')]
+    ['record',t('CV','个人简历')],['contact',t('Contact','联系')]
   ];
   const groupNames = () => ({
     all:t('All articles','全部期刊论文'), first:t('First or co-first','第一或共同第一作者'),
@@ -142,15 +142,45 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
   function heading(name, right = '', level = 2) {
     return `<div class="section-head"><h${level}>${name}</h${level}>${right}</div>`;
   }
+  // Footnotes are local to the display. Search, citations and exports use
+  // the publisher's unmodified author_list, including consortium names.
+  const creditTypes = ['co_first','corresponding'];
+  const creditSymbol = key => key==='co_first' ? '†' : '*';
+  function creditLabel(key,paper) {
+    if (key==='co_first') return t('Co-first author','共同第一作者');
+    if (paper?.tier==='abstract') return t('Abstract correspondence','摘要通讯作者');
+    if (paper?.corresponding?.length>1) return t('Co-corresponding author','共同通讯作者');
+    return t('Corresponding author','通讯作者');
+  }
+  function authorLegend(records) {
+    const entries=creditTypes.filter(k=>records.some(p=>p[k]?.length));
+    if (!entries.length) return '';
+    const context=records.length===1 || records[0].tier==='abstract' ? records[0] : null;
+    return `<div class="author-key">${entries.map(key=>
+      `<span><b class="credit-${key}" aria-hidden="true">${creditSymbol(key)}</b> ${creditLabel(key,context)}</span>`
+    ).join('')}</div>`;
+  }
+  function markedName(p,name) {
+    const marks=creditTypes.filter(key=>p[key]?.includes(name)).map(key=>{
+      const label=creditLabel(key,p);
+      return `<sup class="credit-${key}" role="img" lang="${localeName[lang]}" aria-label="${label}" title="${label}">${creditSymbol(key)}</sup>`;
+    }).join('');
+    return marks ? `<span class="marked-author">${styleName(name)}${marks}</span>` : styleName(name);
+  }
+  function compactAuthors(p) {
+    const names=p.author_list;
+    // Always include the profile owner and all verified roles, in order.
+    return names.map((name,i)=>i).filter(i=>names.length<=4 || i<2 || isSelf(names[i]) ||
+      creditTypes.some(key=>p[key]?.includes(names[i])));
+  }
   function authors(p, full = false) {
-    const a = p.author_list, self = a.findIndex(isSelf);
-    if (full || a.length <= 4) {
-      if (a.length===1) return styleName(a[0]);
+    const a=p.author_list, keep=compactAuthors(p);
+    if (full || keep.length===a.length) {
+      if (a.length===1) return markedName(p,a[0]);
       const conjunction = a.at(-1).startsWith('for the ') ? ', ' : ' &amp; ';
-      return a.slice(0,-1).map(styleName).join(', ') + conjunction + styleName(a.at(-1));
+      return a.slice(0,-1).map(name=>markedName(p,name)).join(', ') + conjunction + markedName(p,a.at(-1));
     }
-    const keep = self <= 2 ? [0, 1, 2] : [0, 1, self];
-    return keep.map((index, i) => (i && index - keep[i-1] > 1 ? ' … ' : i ? ', ' : '') + styleName(a[index])).join('') +
+    return keep.map((index, i) => (i && index - keep[i-1] > 1 ? ' … ' : i ? ', ' : '') + markedName(p,a[index])).join('') +
       (keep.at(-1) < a.length - 1 ? ',&nbsp;<i>et al.</i>' : '');
   }
   function journal(p, full = false) {
@@ -174,6 +204,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     const kind=publicationImage(p)?.kind;
     if (kind==='article') return t('First page','论文首页');
     if (kind==='volume') return t('Volume art','当卷刊图');
+    if (p.id==='nature' || p.id==='crm') return '';
     return kind==='cover-study'? t('Cover study','封面研究') : t('Issue cover','当期封面');
   }
   const missingCovers=new Set();
@@ -203,11 +234,11 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
         <span>${label}${icon('external')}</span><i class="sr"> · ${esc(p.journal)} · ${esc(e.issue)}${study?' · '+destination:''}</i></a>`;
     }
     const label=coverLabel(p);
-    const alt = `${p.journal} · ${date(e.date,true)} · ${e.issue} · ${label}`;
+    const alt = [p.journal,date(e.date,true),e.issue,label].filter(Boolean).join(' · ');
     const help=t('View image credits and publication details','查看图片来源及卷期信息');
     const img = `<img src="./${esc(e.asset)}" alt="${esc(alt)}" width="${e.width}" height="${e.height}" decoding="async">`;
-    return modal ? img : `<button type="button" class="issue" data-cover="${esc(p.id)}" aria-haspopup="dialog" aria-controls="issue-dialog" title="${help} · ${esc(e.credit)}" aria-label="${label} · ${esc(p.journal)} · ${date(e.date,true)} · ${esc(e.issue)} · ${help}">
-      ${img}<span>${label}${icon('info')}</span></button>`;
+    const caption=label ? `<span>${label}${icon('info')}</span>` : '';
+    return modal ? img : `<button type="button" class="issue" data-cover="${esc(p.id)}" aria-haspopup="dialog" aria-controls="issue-dialog" title="${help} · ${esc(e.credit)}" aria-label="${esc(alt)} · ${help}">${img}${caption}</button>`;
   }
   function openCover(p) {
     const e=publicationImage(p);
@@ -219,7 +250,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
         ${issueImage(p,true)}
         <div class="caption">
           <div class="issue-heading">
-            <p class="category">${coverLabel(p)}</p>
+            <p class="category">${coverLabel(p) || t('Issue details','卷期信息')}</p>
             <h2 id="issue-title" lang="en">${esc(p.journal)}</h2>
             <div class="stamp">${date(e.date)}${dot}${esc(e.issue)}</div>
           </div>
@@ -394,7 +425,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
   function byline(p) {
     const expanded=filters.fullAuthors.includes(p.id);
     const lead=p.tier==='first'||position(p)===1;
-    const control=p.author_list.length>4 ? `<button type="button" class="author-toggle" aria-expanded="${expanded}" aria-controls="names-${p.id}" aria-describedby="title-${p.id}">${authorToggleLabel(p,expanded)}</button>`:'';
+    const control=compactAuthors(p).length<p.author_list.length ? `<button type="button" class="author-toggle" aria-expanded="${expanded}" aria-controls="names-${p.id}" aria-describedby="title-${p.id}">${authorToggleLabel(p,expanded)}</button>`:'';
     return `<div class="byline">
       <div id="names-${p.id}" class="authors" lang="en">${authors(p,expanded)}</div>
       <span class="author-tools"><span class="authorship${lead?' lead-role':''}">${bylineRole(p)}</span>${control}</span>
@@ -437,6 +468,8 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
            `在这 ${first.length} 篇论文中，第一署名 ${ord[0]} 篇、第二署名 ${ord[1]} 篇、第三署名 ${ord[2]} 篇。共同第一作者（${shared} 篇）依据原文同等贡献说明认定。独立第一作者（${sole} 篇）依据署名及作者说明核对，指第一署名且未标注共同第一。仅能确认排序时标作“第一作者”。署名次序包含合署组织。`)}</p>
          <p>${t('Journal articles include reviews, meta-analyses, correspondence and commentary. Years follow the issue date, or the online date if no issue is available. Within a year, first and co-first authorship is listed first.',
            '期刊论文还包括综述、荟萃分析、通信和短评。按卷期年份归组，尚无卷期时采用在线发表年份。同年优先列出第一或共同第一作者论文。')}</p>
+         <p>${t('The symbols mark verified co-first and corresponding authors. For conference abstracts, the asterisk identifies the contact listed for that abstract only.',
+           '署名符号仅标注已核实的共同第一作者和通讯作者。会议摘要中的星号只表示该摘要列出的通讯作者。')}</p>
          <p>${scholarNote()}</p>
        </div>`;
   }
@@ -528,6 +561,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
           <button type="reset" class="text-button" hidden>${t('Reset','重置')}</button>
         </div>
       </form>
+      <div id="byline-key"></div>
       <div id="results" role="region" aria-label="${t('Search results','检索结果')}" tabindex="-1"></div>
     </section>`;
   }
@@ -619,6 +653,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
   function updateResults() {
     const matches=bibliography.filter(groups[section],{...filters,featured:filters.featured?db.featured:null});
     describeResults(matches.length);
+    $('#byline-key').innerHTML=authorLegend(matches);
     const results=$('#results');
     if(!matches.length) {
       results.innerHTML=emptyResults();
@@ -860,6 +895,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
       <div class="columns">
       <div>
         <p class="authors" lang="en">${authors(p,true)}</p>
+        ${authorLegend([p])}
         <div class="actions ids">${doiLink(p,true)}${pmLink(p,true)}${p.pmc_url && p.pmc_url!==p.record_url?ext(p.pmc_url,t('Full text at PMC','PMC 全文')):''}</div>
         ${field(p,'source_note')?`<p class="source-note minor">${esc(field(p,'source_note'))}</p>`:''}
         ${citePanel(p)}
@@ -959,6 +995,22 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
       <ul class="grants-list">${db.grants.map(g=>`<li>${esc(field(g,'title'))}</li>`).join('')}</ul>
     </section>`;
   }
+  function honorsByYear() {
+    const years = [...new Set(db.honors.map(h=>h.year))].sort((a,b)=>b-a);
+    return years.map(year => `<div class="award-year">
+        <h3><time datetime="${year}">${year}</time></h3>
+        <ul class="honors">${db.honors.filter(h=>h.year===year).map(h=>`<li>${esc(field(h,'title'))}</li>`).join('')}</ul>
+      </div>`).join('');
+  }
+  function reviewerService() {
+    return `<section id="service">
+      ${heading(t('Peer review','同行评审'))}
+      <ul class="review-journals">${db.service.map(v=>{
+        const detail=[v.year,field(v,'description')].filter(Boolean).map(esc).join(' · ');
+        return `<li><span class="sr">${esc(field(v,'role'))} · </span><i lang="en">${esc(v.journal)}</i>${detail?`<div class="minor">${detail}</div>`:''}</li>`;
+      }).join('')}</ul>
+    </section>`;
+  }
   function profileRecord() {
     const training = [...db.employment,...db.education.slice().reverse()].map(r => {
       const mentors = field(r,'supervisors');
@@ -972,7 +1024,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
       </div>`;
     }).join('');
     return `<section class="record">
-      ${heading(t('Academic profile','个人履历'),'',1)}
+      ${heading(t('Curriculum Vitae','个人简历'),'',1)}
       <div class="columns">
         <div>
           <section id="education">
@@ -981,11 +1033,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
           </section>
           <section id="honors">
             ${heading(t('Selected honors and awards','部分荣誉与奖励'))}
-            <ul class="honors">${db.honors.map(h=>`<li>${esc(field(h,'title'))}${h.year?`<time>${h.year}</time>`:''}</li>`).join('')}</ul>
-          </section>
-          <section id="service">
-            ${heading(t('Peer review','同行评审'))}
-            ${db.service.map(v=>`<p>${v.year} · ${esc(field(v,'role'))} · <i lang="en">${esc(v.journal)}</i> · ${esc(field(v,'description'))}</p>`).join('')}
+            ${honorsByYear()}
           </section>
         </div>
         <aside>
@@ -995,6 +1043,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
             ${more('research',t('Research areas','研究方向'))}
           </section>
           ${funding()}
+          ${reviewerService()}
           <section>
             ${heading(t('Academic links','学术档案'))}
             <div class="stack">
@@ -1580,7 +1629,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     window.addEventListener('hashchange',historyChange);
     render({restore:true});
   }
-  fetch('./data/site.json?v=20261228-covers').then(r=>{
+  fetch('./data/site.json?v=20261229-authors').then(r=>{
     if (!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
   }).then(init).catch(error=>{

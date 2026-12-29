@@ -186,6 +186,18 @@ body[data-page=papers] main { padding-top:22px }
 .bibliography .authors { text-wrap:pretty; color:var(--copy); padding-inline-end:4px; font:400 1.025rem/1.43 var(--sans); min-width:0 }
 .bibliography .authors strong,.paper-detail .authors strong { color:var(--aging); font-weight:600; white-space:nowrap }
 .bibliography .author-name,.paper-detail .author-name { white-space:nowrap }
+.marked-author { white-space:nowrap }
+.marked-author sup { position:relative; top:-.38em; margin-left:.09em; font:600 .82em/0 var(--sans); vertical-align:baseline; user-select:none }
+.credit-co_first { color:var(--link) }
+.credit-corresponding { color:var(--accent) }
+.author-key { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 1.1em; color:var(--mute); font:400 .923rem/1.45 var(--sans) }
+.author-key span { white-space:nowrap }
+.author-key b { display:inline-block; font:600 1.12em/1 var(--sans); vertical-align:-.045em }
+#byline-key .author-key { padding-top:4px }
+.paper-detail .author-key { margin-top:6px }
+@media (max-width:374px) {
+  .author-key { gap:0 .86em; font-size:.874rem }
+}
 .author-tools { align-items:center; font:400 .945rem/1.38 var(--sans); color:var(--mute) }
 .bibliography .author-tools .authorship { display:inline; margin:0; font-size:inherit; padding-left:13px; border-left:1px solid var(--divider) }
 .author-tools .lead-role { font-weight:600; color:var(--tone) }
@@ -337,9 +349,9 @@ body[data-page=papers] main { padding-top:22px }
   .paper-detail .paper-banner .outlet { font-size:1.1rem }
   .paper-detail .paper-banner .issue span { font-size:.78rem }
   .paper-detail .role-note { font-size:.92rem }
-  .publication-heading .more { font-size:.88rem }
+  .publication-heading .more { font-size:.88rem; min-height:32px }
   .bibliography .tabs { display:flex; flex-wrap:nowrap; gap:0 4px }
-  .bibliography .tabs a { flex-direction:column; margin-bottom:0; align-items:center; gap:0; font-size:.91rem; line-height:1.25 }
+  .bibliography .tabs a { flex-direction:column; margin-bottom:0; align-items:center; gap:0; font-size:.91rem; line-height:1.25; padding:3px 0 }
   .bibliography .tabs a .tab-total { font-size:.94em; margin-top:2px }
   .bibliography .actions .by-word { display:none }
   .bibliography .count-note button { gap:4px; font-size:.88rem }
@@ -347,12 +359,13 @@ body[data-page=papers] main { padding-top:22px }
   .bibliography .query .icon,#show-filters .sliders { display:none }
   .bibliography .paper-row[data-edition] { --thumb:63px; column-gap:10px }
   .bibliography .paper-row h3 { font-size:1.07rem }
-  body[data-page=papers] main { padding-top:10px }
-  .bibliography .search { margin-top:8px }
+  body[data-page=papers] main { padding-top:7px }
+  .bibliography .search { margin-top:7px }
   .bibliography .paper-row { padding-top:10px }
-  .bibliography .count-note button { min-height:33px }
-  .year-heading button { min-height:43px }
-  .bibliography .authors { text-wrap:wrap }
+  .bibliography .count-note button { min-height:32px }
+  .bibliography .year-bar :is(.year-jump,#toggle-years,.year-heading button) { min-height:37px }
+  .bibliography .paper-row .byline { margin-top:2px }
+  .bibliography .authors { text-wrap:wrap; font-size:.94rem; padding-inline-end:0; line-height:1.4 }
   .bibliography .issue span { font-size:.77rem }
   .bibliography .author-tools { gap:0 4px; font-size:.89rem }
   .bibliography .paper-row .actions { gap:0 10px; font-size:.91rem }

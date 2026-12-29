@@ -74,7 +74,16 @@
       "cites": 3,
       "cited_by_url": "https://scholar.google.com/scholar?cites=7802634757561940628",
       "short_en": "In 3,119 older adults, cognitive resilience and pathological burden provided complementary information about 10-year dementia risk.",
-      "short_zh": "在 3,119 名老年人中，病理负担与认知韧性为预测未来 10 年的痴呆风险提供了互补信息。"
+      "short_zh": "在 3,119 名老年人中，病理负担与认知韧性为预测未来 10 年的痴呆风险提供了互补信息。",
+      "co_first": [
+        "Zhibo Wang",
+        "Shuheng Wang",
+        "Yumei Liang"
+      ],
+      "corresponding": [
+        "Guoguang Zhao",
+        "Jianping Jia"
+      ]
     },
     {
       "id": "aging",
@@ -108,7 +117,10 @@
       "online": "2026-12-07",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:hC7cP41nSMkC",
       "short_en": "We identified 15 proteins linked to distinct memory trajectories and examined the findings in four independent cohorts.",
-      "short_zh": "研究识别出 15 种与记忆变化轨迹相关的蛋白，并在另外四个独立队列中检验了这些发现。"
+      "short_zh": "研究识别出 15 种与记忆变化轨迹相关的蛋白，并在另外四个独立队列中检验了这些发现。",
+      "corresponding": [
+        "Jianping Jia"
+      ]
     },
     {
       "id": "crm",
@@ -147,7 +159,11 @@
       "cites": 37,
       "cited_by_url": "https://scholar.google.com/scholar?cites=12232938159623706184,17687739143157305658",
       "short_en": "Two cerebrospinal fluid protein panels helped distinguish amyloid and tau PET stages.",
-      "short_zh": "研究利用两组脑脊液蛋白，分别识别淀粉样蛋白与 tau 的 PET 分期。"
+      "short_zh": "研究利用两组脑脊液蛋白，分别识别淀粉样蛋白与 tau 的 PET 分期。",
+      "corresponding": [
+        "Carlos Cruchaga",
+        "Jianping Jia"
+      ]
     },
     {
       "id": "atn",
@@ -180,7 +196,14 @@
       "cites": 30,
       "cited_by_url": "https://scholar.google.com/scholar?cites=3782146273362906822",
       "short_en": "Autopsy data from 100 participants allowed us to assess how closely PET, cerebrospinal fluid and plasma classifications reflected neuropathology.",
-      "short_zh": "以 100 名参与者的尸检结果为参照，评估 PET、脑脊液与血浆标志物分型和神经病理的一致性。"
+      "short_zh": "以 100 名参与者的尸检结果为参照，评估 PET、脑脊液与血浆标志物分型和神经病理的一致性。",
+      "co_first": [
+        "Zhi-Bo Wang",
+        "Lan Tan"
+      ],
+      "corresponding": [
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "autopsy",
@@ -217,7 +240,15 @@
       "cites": 22,
       "cited_by_url": "https://scholar.google.com/scholar?cites=1366283971505144461",
       "short_en": "The performance of individual biomarkers varied between people with and without dementia.",
-      "short_zh": "在痴呆前期和痴呆期，单项标志物预测尸检神经病理的表现有所不同。"
+      "short_zh": "在痴呆前期和痴呆期，单项标志物预测尸检神经病理的表现有所不同。",
+      "co_first": [
+        "Zhi-Bo Wang",
+        "Lan Tan",
+        "Hui-Fu Wang"
+      ],
+      "corresponding": [
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "il3",
@@ -251,7 +282,11 @@
       "cites": 31,
       "cited_by_url": "https://scholar.google.com/scholar?cites=14498709641220152634,3770089611002991904",
       "short_en": "Cerebrospinal fluid interleukin-3 was associated with sTREM2, core Alzheimer’s biomarkers and cognitive change.",
-      "short_zh": "脑脊液白细胞介素 3 与 sTREM2、阿尔茨海默病核心标志物及认知变化相关。"
+      "short_zh": "脑脊液白细胞介素 3 与 sTREM2、阿尔茨海默病核心标志物及认知变化相关。",
+      "corresponding": [
+        "Hui-Fu Wang",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "diabetes",
@@ -283,7 +318,15 @@
       "cites": 12,
       "cited_by_url": "https://scholar.google.com/scholar?cites=7247281348768859182,3161773787205740010",
       "short_en": "We developed and internally evaluated a 51-protein model for dementia risk in people with type 2 diabetes.",
-      "short_zh": "研究以 51 种血浆蛋白构建 2 型糖尿病人群的痴呆风险模型，并在英国生物银行队列内评估。"
+      "short_zh": "研究以 51 种血浆蛋白构建 2 型糖尿病人群的痴呆风险模型，并在英国生物银行队列内评估。",
+      "co_first": [
+        "Zhibo Wang",
+        "Yuye Ning",
+        "Peiyang Gao"
+      ],
+      "corresponding": [
+        "Jianping Jia"
+      ]
     },
     {
       "id": "strem2",
@@ -316,7 +359,15 @@
       "online": "2022-04-04",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:IjCSPb-OGe4C",
       "cites": 17,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=18218441834958234613"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=18218441834958234613",
+      "co_first": [
+        "Zhi-Bo Wang",
+        "Yan Sun"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "glymphatic",
@@ -347,7 +398,15 @@
       "finding_zh": "在英国生物银行 34,268 名参与者中，反映脑类淋巴系统功能的磁共振成像指标 DTI-ALPS 较高与较低的全因死亡风险相关。",
       "kind_en": "Original research",
       "kind_zh": "原创研究",
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:IWHjjKOFINEC"
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:IWHjjKOFINEC",
+      "co_first": [
+        "Ya-Ru Zhang",
+        "Zhi-Bo Wang",
+        "Shu-Yi Huang"
+      ],
+      "corresponding": [
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "gpi",
@@ -377,7 +436,14 @@
       "online": "2025-11-15",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:QIV2ME_5wuYC",
       "cites": 3,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=11598380302506119062"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=11598380302506119062",
+      "co_first": [
+        "Yuhan Chen",
+        "Zhibo Wang"
+      ],
+      "corresponding": [
+        "Sha Li"
+      ]
     },
     {
       "id": "jn-assay",
@@ -406,7 +472,14 @@
       "online": "2026-03-05",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:dhFuZR0502QC",
       "cites": 3,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=8009787358806816721"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=8009787358806816721",
+      "co_first": [
+        "Yuhan Chen",
+        "Zhibo Wang"
+      ],
+      "corresponding": [
+        "Sha Li"
+      ]
     },
     {
       "id": "ccl25",
@@ -434,7 +507,14 @@
       "online": "2025-05-14",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:aqlVkmm33-oC",
       "cites": 7,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=1011501930643969541"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=1011501930643969541",
+      "co_first": [
+        "Yu-Han Chen",
+        "Zhi-Bo Wang"
+      ],
+      "corresponding": [
+        "Zhi-Qi Mao"
+      ]
     },
     {
       "id": "sodium",
@@ -462,7 +542,14 @@
       "online": "2024-11-06",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:5nxA0vEk-isC",
       "cites": 11,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=14451333754878569295"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=14451333754878569295",
+      "co_first": [
+        "Yu-Han Chen",
+        "Zhi-Bo Wang"
+      ],
+      "corresponding": [
+        "Zhi-Qi Mao"
+      ]
     },
     {
       "id": "sleep",
@@ -492,7 +579,16 @@
       "online": "2025-05-22",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:9ZlFYXVOiuMC",
       "cites": 2,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=4990816195663773068"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=4990816195663773068",
+      "co_first": [
+        "Yufei Liu",
+        "Pei-Yang Gao",
+        "Zhibo Wang"
+      ],
+      "corresponding": [
+        "Weidong Le",
+        "Yi Tang"
+      ]
     },
     {
       "id": "insulin",
@@ -520,7 +616,14 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:0EnyYjriUFMC",
       "cites": 7,
       "cited_by_url": "https://scholar.google.com/scholar?cites=14826215565830437095,728522471739124467",
-      "print_date": "2024-06-25"
+      "print_date": "2024-06-25",
+      "co_first": [
+        "Yu-Han Chen",
+        "Zhi-Bo Wang"
+      ],
+      "corresponding": [
+        "Zhi-Qi Mao"
+      ]
     },
     {
       "id": "c4",
@@ -550,7 +653,14 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:YsMSGLbcyi4C",
       "cites": 7,
       "cited_by_url": "https://scholar.google.com/scholar?cites=17254882127315096353",
-      "online": "2023-10-04"
+      "online": "2023-10-04",
+      "co_first": [
+        "Jie Zhou",
+        "Zhi-Bo Wang"
+      ],
+      "corresponding": [
+        "Lan Tan"
+      ]
     },
     {
       "id": "clusterin",
@@ -579,7 +689,15 @@
       "online": "2022-12-30",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:u5HHmVD_uO8C",
       "cites": 14,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=1151108873464635114"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=1151108873464635114",
+      "co_first": [
+        "Lian Tang",
+        "Zhi-Bo Wang"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Meng-Shan Tan"
+      ]
     },
     {
       "id": "nejm",
@@ -607,7 +725,10 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:_FxGoFyzp5QC",
       "cites": 2,
       "cited_by_url": "https://scholar.google.com/scholar?cites=2848502480419664997",
-      "print_date": "2024-02-29"
+      "print_date": "2024-02-29",
+      "corresponding": [
+        "Jianping Jia"
+      ]
     },
     {
       "id": "arr",
@@ -635,7 +756,15 @@
       "online": "2022-06-02",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:zYLM7Y9cAGgC",
       "cites": 77,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=880431395956647732"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=880431395956647732",
+      "co_first": [
+        "Zhi-Bo Wang",
+        "Zuo-Teng Wang"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "jshs",
@@ -662,7 +791,10 @@
       "online": "2024-05-19",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:Se3iqnhoufwC",
       "cites": 1,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=17582387219327849730"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=17582387219327849730",
+      "corresponding": [
+        "Jianping Jia"
+      ]
     },
     {
       "id": "early",
@@ -690,7 +822,14 @@
       "finding_zh": "在淀粉样蛋白 PET 阴性的人群中，研究发现脑脊液蛋白特征与 Aβ42 的纵向变化相关。",
       "kind_en": "Original research",
       "kind_zh": "原创研究",
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:qUcmZB5y_30C"
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:qUcmZB5y_30C",
+      "co_first": [
+        "Ting Yang",
+        "Dandan Sheng"
+      ],
+      "corresponding": [
+        "Jianping Jia"
+      ]
     },
     {
       "id": "social",
@@ -709,7 +848,7 @@
         "Zhi-Yuan Wu",
         "Zhi-Bo Wang",
         "Ouyang Chen",
-        "Erin R Kulick",
+        "Erin R. Kulick",
         "Guoguang Zhao",
         "Yi Tang"
       ],
@@ -719,7 +858,16 @@
       "finding_en": "This cohort study examined how mental health, biological aging and lifestyle may help explain the association between social determinants of health and dementia.",
       "finding_zh": "这项队列研究分析了心理健康、生物衰老与生活方式在健康的社会决定因素和痴呆风险之间可能发挥的中介作用。",
       "kind_en": "Original research",
-      "kind_zh": "原创研究"
+      "kind_zh": "原创研究",
+      "co_first": [
+        "Jie Chang",
+        "Pei-Yang Gao"
+      ],
+      "corresponding": [
+        "Erin R. Kulick",
+        "Guoguang Zhao",
+        "Yi Tang"
+      ]
     },
     {
       "id": "jn-mds",
@@ -750,7 +898,10 @@
       "online": "2026-06-20",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:7PzlFSSx8tAC",
       "cites": 2,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=51179503876057015"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=51179503876057015",
+      "corresponding": [
+        "Sha Li"
+      ]
     },
     {
       "id": "seeding",
@@ -778,7 +929,10 @@
       "finding_en": "A study of 549 participants evaluated plasma amyloid-β aggregation seeding activity as a marker for distinguishing Alzheimer’s disease and related mild cognitive impairment from other clinical groups.",
       "finding_zh": "研究纳入 549 名参与者，评估血浆淀粉样蛋白 β 聚集播种活性在区分阿尔茨海默病及相关轻度认知障碍与其他临床组别中的作用。",
       "kind_en": "Original research",
-      "kind_zh": "原创研究"
+      "kind_zh": "原创研究",
+      "corresponding": [
+        "Jianping Jia"
+      ]
     },
     {
       "id": "frailty-jar",
@@ -821,7 +975,19 @@
       "online": "2025-06-19",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:mVmsd5A6BfQC",
       "cites": 29,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=4633145626099434684"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=4633145626099434684",
+      "co_first": [
+        "Pei-Yang Gao",
+        "Yan Fu",
+        "Xiao-Yu He",
+        "Dan-Dan Zhang"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Wei Cheng",
+        "Ya-Ru Zhang",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "family",
@@ -851,7 +1017,10 @@
         "Jianping Jia"
       ],
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:ZeXyd9-uunAC",
-      "online": "2026-03-18"
+      "online": "2026-03-18",
+      "corresponding": [
+        "Jianping Jia"
+      ]
     },
     {
       "id": "lmo4",
@@ -879,7 +1048,10 @@
       "online": "2025-03-19",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:4TOpqqG69KYC",
       "cites": 3,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=14682027724878544417"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=14682027724878544417",
+      "corresponding": [
+        "Zhi-Qi Mao"
+      ]
     },
     {
       "id": "dietary",
@@ -912,7 +1084,15 @@
       "online": "2025-03-27",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:qxL8FJ1GzNcC",
       "cites": 25,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=3488711240488670572"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=3488711240488670572",
+      "co_first": [
+        "Yan Fu",
+        "Si-Jia Chen"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "c1q",
@@ -943,7 +1123,16 @@
       "online": "2025-07-17",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:4DMP91E08xMC",
       "cites": 26,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=1566533567317539176,7875750599074324594"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=1566533567317539176,7875750599074324594",
+      "co_first": [
+        "Fan Guo",
+        "Ze-Hu Sheng"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Meng-Shan Tan",
+        "Zuo-Teng Wang"
+      ]
     },
     {
       "id": "sex-dep",
@@ -971,7 +1160,10 @@
       "online": "2024-06-05",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:hqOjcs7Dif8C",
       "cites": 8,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=2277274828416127015"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=2277274828416127015",
+      "corresponding": [
+        "Zhi-Qi Mao"
+      ]
     },
     {
       "id": "liver-dem",
@@ -1005,7 +1197,15 @@
       "online": "2023-10-13",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:W7OEmFMy1HYC",
       "cites": 53,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=2266843602741101160"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=2266843602741101160",
+      "co_first": [
+        "Pei-Yang Gao",
+        "Ya-Nan Ou"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "liver-csf",
@@ -1040,7 +1240,15 @@
       "online": "2023-12-06",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:eQOLeE2rZwMC",
       "cites": 7,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=11439737715372777619"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=11439737715372777619",
+      "co_first": [
+        "Pei-Yang Gao",
+        "Ya-Nan Ou"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "frailty-tp",
@@ -1075,7 +1283,16 @@
       "online": "2024-05-27",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:UebtZRa9Y70C",
       "cites": 31,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=2509476647885294376"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=2509476647885294376",
+      "co_first": [
+        "Pei-Yang Gao",
+        "Ling-Zhi Ma",
+        "Xue-Jie Wang"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "frailty-nps",
@@ -1111,7 +1328,15 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:LkGwnXOMwfcC",
       "cites": 19,
       "cited_by_url": "https://scholar.google.com/scholar?cites=18326961000764135246",
-      "online": "2024-02-26"
+      "online": "2024-02-26",
+      "co_first": [
+        "Hao-Chen Chi",
+        "Ling-Zhi Ma"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "caide",
@@ -1145,7 +1370,15 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:roLk4NBRz8UC",
       "cites": 1,
       "cited_by_url": "https://scholar.google.com/scholar?cites=2785026279774842913",
-      "online": "2024-05-10"
+      "online": "2024-05-10",
+      "co_first": [
+        "Ze-Xin Guo",
+        "Fang Liu"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "air",
@@ -1180,7 +1413,11 @@
       "online": "2024-01-17",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:ufrVoPGSRksC",
       "cites": 26,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=14349341516398036298"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=14349341516398036298",
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "life7",
@@ -1211,7 +1448,14 @@
       "online": "2023-03-02",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:2osOgNQ5qMEC",
       "cites": 9,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=7063515560054594081"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=7063515560054594081",
+      "co_first": [
+        "Yan Fu",
+        "Yan Sun"
+      ],
+      "corresponding": [
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "igf",
@@ -1242,7 +1486,11 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:9yKSN-GCB0IC",
       "cites": 9,
       "cited_by_url": "https://scholar.google.com/scholar?cites=3097638763353519914",
-      "online": "2023-02-16"
+      "online": "2023-02-16",
+      "corresponding": [
+        "Hui-Fu Wang",
+        "Lan Tan"
+      ]
     },
     {
       "id": "b2m",
@@ -1273,7 +1521,15 @@
       "online": "2023-04-01",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:d1gkVwhDpl0C",
       "cites": 39,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=1468422367814297454"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=1468422367814297454",
+      "co_first": [
+        "Yi-Ming Huang",
+        "Ya-Hui Ma"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "cancer",
@@ -1303,7 +1559,15 @@
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:qjMakFHDy7sC",
       "cites": 23,
       "cited_by_url": "https://scholar.google.com/scholar?cites=7453307526584363458",
-      "online": "2022-07-20"
+      "online": "2022-07-20",
+      "co_first": [
+        "Dan-Dan Zhang",
+        "Ya-Nan Ou"
+      ],
+      "corresponding": [
+        "Lan Tan",
+        "Jin-Tai Yu"
+      ]
     },
     {
       "id": "abs-memory",
@@ -1326,7 +1590,10 @@
       "online": "2026-12-14",
       "pmid": "43184917",
       "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13868454/",
-      "display_order": 1
+      "display_order": 1,
+      "corresponding": [
+        "Zhibo Wang"
+      ]
     },
     {
       "id": "abs-early",
@@ -1354,7 +1621,10 @@
       "kind_en": "Conference abstract",
       "kind_zh": "会议摘要",
       "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13891478/",
-      "display_order": 2
+      "display_order": 2,
+      "corresponding": [
+        "Ting Yang"
+      ]
     },
     {
       "id": "abs-cutoffs",
@@ -1391,7 +1661,10 @@
       "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13866986/",
       "pmid": "43183823",
       "display_order": 3,
-      "record_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13866986/"
+      "record_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13866986/",
+      "corresponding": [
+        "Jianping Jia"
+      ]
     },
     {
       "id": "abs-abeta",
@@ -1420,7 +1693,10 @@
       ],
       "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11712880/",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:8k81kl-MbHgC",
-      "record_url": "https://alz-journals.onlinelibrary.wiley.com/doi/abs/10.1002/alz.095469"
+      "record_url": "https://alz-journals.onlinelibrary.wiley.com/doi/abs/10.1002/alz.095469",
+      "corresponding": [
+        "Zhibo Wang"
+      ]
     },
     {
       "id": "abs-diabetes",
@@ -1445,7 +1721,10 @@
       ],
       "online": "2025-01-09",
       "display_order": 5,
-      "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11715217/"
+      "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11715217/",
+      "corresponding": [
+        "Zhibo Wang"
+      ]
     },
     {
       "id": "abs-pet",
@@ -1468,7 +1747,10 @@
       ],
       "online": "2025-01-09",
       "display_order": 6,
-      "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11715743/"
+      "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11715743/",
+      "corresponding": [
+        "Zhibo Wang"
+      ]
     },
     {
       "id": "abs-htn",
@@ -1493,7 +1775,10 @@
       ],
       "online": "2025-01-09",
       "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11716156/",
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:KlAtU1dfN6UC"
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:KlAtU1dfN6UC",
+      "corresponding": [
+        "Yuye Ning"
+      ]
     },
     {
       "id": "abs-ckd",
@@ -1518,7 +1803,10 @@
       ],
       "online": "2025-01-09",
       "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11714266/",
-      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:3fE2CSJIrl8C"
+      "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:3fE2CSJIrl8C",
+      "corresponding": [
+        "Bote Zhao"
+      ]
     },
     {
       "id": "abs-hippo",
@@ -1545,7 +1833,10 @@
       "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11715741/",
       "scholar_url": "https://scholar.google.com/citations?view_op=view_citation&user=xYDmajYAAAAJ&citation_for_view=xYDmajYAAAAJ:MXK_kJrjxJIC",
       "cites": 1,
-      "cited_by_url": "https://scholar.google.com/scholar?cites=6061454676105894514"
+      "cited_by_url": "https://scholar.google.com/scholar?cites=6061454676105894514",
+      "corresponding": [
+        "Meilin Chen"
+      ]
     },
     {
       "id": "abs-insulin",
@@ -1568,7 +1859,10 @@
       ],
       "online": "2025-01-09",
       "display_order": 10,
-      "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11715908/"
+      "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11715908/",
+      "corresponding": [
+        "Yuhan Chen"
+      ]
     },
     {
       "id": "abs-c1q",
@@ -1594,7 +1888,10 @@
       "kind_en": "Conference abstract",
       "kind_zh": "会议摘要",
       "pmc_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11714490/",
-      "display_order": 11
+      "display_order": 11,
+      "corresponding": [
+        "Ze-Hu Sheng"
+      ]
     },
     {
       "id": "abs-il3",
@@ -1620,7 +1917,10 @@
         "Alzheimer’s Disease Neuroimaging Initiative (ADNI)"
       ],
       "online": "2023-12-25",
-      "display_order": 12
+      "display_order": 12,
+      "corresponding": [
+        "Zhi-Bo Wang"
+      ]
     }
   ],
   "news": [
@@ -2060,12 +2360,12 @@
       "degree_label_en": "MD in Neurology",
       "degree_label_zh": "医学硕士（神经病学）",
       "supervisors_en": [
-        "Lan Tan",
-        "Jin-Tai Yu"
+        "Professor Lan Tan",
+        "Professor Jin-Tai Yu"
       ],
       "supervisors_zh": [
-        "谭兰",
-        "郁金泰"
+        "谭兰教授",
+        "郁金泰教授"
       ]
     },
     {
@@ -2086,10 +2386,10 @@
       "degree_label_en": "PhD in Neurology",
       "degree_label_zh": "医学博士（神经病学）",
       "supervisors_en": [
-        "Jianping Jia"
+        "Professor Jianping Jia"
       ],
       "supervisors_zh": [
-        "贾建平"
+        "贾建平教授"
       ]
     }
   ],
@@ -2113,6 +2413,11 @@
   ],
   "honors": [
     {
+      "title_en": "Outstanding Graduate, Capital Medical University",
+      "title_zh": "首都医科大学优秀毕业生",
+      "year": 2026
+    },
+    {
       "title_en": "National Scholarship for Doctoral Students",
       "title_zh": "博士研究生国家奖学金",
       "year": 2025,
@@ -2121,44 +2426,39 @@
       ]
     },
     {
-      "title_en": "National Scholarship for Master’s Students",
-      "title_zh": "硕士研究生国家奖学金",
-      "year": null
-    },
-    {
       "title_en": "AAIC Conference Fellowship",
       "title_zh": "阿尔茨海默病协会国际会议资助",
-      "year": null
+      "year": 2024
     },
     {
-      "title_en": "Outstanding Thesis Award, Shandong Province",
-      "title_zh": "山东省优秀学位论文",
-      "year": null
+      "title_en": "Outstanding Master’s Thesis Award, Shandong Province",
+      "title_zh": "山东省硕士研究生优秀学位论文",
+      "year": 2024
     },
     {
-      "title_en": "Top Viewed Article, Alzheimer’s & Dementia (Wiley)",
-      "title_zh": "Wiley《Alzheimer’s & Dementia》高阅读量论文认可",
-      "year": null
+      "title_en": "Wiley China Excellent Author Program (2024 publications)",
+      "title_zh": "Wiley 中国优秀作者计划（2024 年度论文）",
+      "year": 2024
     },
     {
       "title_en": "Outstanding Graduate of Shandong Province",
       "title_zh": "山东省优秀毕业生",
-      "year": null
+      "year": 2023
     },
     {
-      "title_en": "Outstanding Graduate, Capital Medical University",
-      "title_zh": "首都医科大学优秀毕业生",
-      "year": null
+      "title_en": "Top Viewed Article, Alzheimer’s & Dementia (Wiley)",
+      "title_zh": "Wiley《Alzheimer’s & Dementia》高阅读量论文认可",
+      "year": 2023
+    },
+    {
+      "title_en": "National Scholarship for Master’s Students",
+      "title_zh": "硕士研究生国家奖学金",
+      "year": 2022
     },
     {
       "title_en": "Outstanding Thesis Award, Qingdao University",
       "title_zh": "青岛大学优秀学位论文",
-      "year": null
-    },
-    {
-      "title_en": "Wiley China Excellent Author Program",
-      "title_zh": "Wiley 中国优秀作者计划",
-      "year": null
+      "year": 2022
     }
   ],
   "service": [
@@ -2171,6 +2471,18 @@
       "role_zh": "审稿人",
       "description_en": "Reviewed one manuscript.",
       "description_zh": "完成 1 篇稿件的同行评审。"
+    },
+    {
+      "journal": "Advanced Science",
+      "role": "Ad hoc reviewer",
+      "role_en": "Ad hoc reviewer",
+      "role_zh": "审稿人"
+    },
+    {
+      "journal": "CNS Neuroscience & Therapeutics",
+      "role": "Ad hoc reviewer",
+      "role_en": "Ad hoc reviewer",
+      "role_zh": "审稿人"
     }
   ],
   "events": [
@@ -2858,7 +3170,7 @@
       ]
     }
   ],
-  "site_updated": "2026-12-28",
+  "site_updated": "2026-12-29",
   "grants": [
     {
       "id": "postdoctoral-general",
