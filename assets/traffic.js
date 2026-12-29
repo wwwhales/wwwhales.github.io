@@ -42,14 +42,16 @@ async function request(status) {
     Uint8Array.of(status,1,0,0,0,0,1,1,254,254);
   new DataView(body.buffer).setUint32(details?0:2,rootCode,true);
   const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),6500);
+  // A first cross-origin connection (including the stats preflight) can be
+  // slow. Never block page navigation or retry a potentially accepted write.
+  const timeout=setTimeout(()=>controller.abort(),20000);
   try {
     const res=await fetch('https://api.jekit.cn/'+(details?'stats':'greet'),{
       method:'POST',mode:'cors',body,credentials:'omit',referrerPolicy:'no-referrer',
       redirect:'error',cache:'no-store',signal:controller.signal,
       headers:details?{'x-query-domain':site}:{}
     });
-    if(!res.ok) throw Error('Jekit '+res.status);
+    if(!res.ok) throw Object.assign(Error('Jekit '+res.status),{status:res.status});
     return decode(await res.arrayBuffer(),details,Date.now());
   } finally { clearTimeout(timeout); }
 }
@@ -79,7 +81,7 @@ function allowsCounting() {
 }
 
 export function createTraffic({t,date,count,icon,ext}) {
-  let button,panel,page,viewed,report,error=false,open=false,reading=false;
+  let button,panel,page,viewed,report,error,open=false,reading=false;
   let rollover;
   let pending=Promise.resolve();
   const allowed=allowsCounting();
@@ -126,6 +128,8 @@ export function createTraffic({t,date,count,icon,ext}) {
     panel.querySelector('.visit-since').textContent=since+t('Beijing time (UTC+8)','北京时间');
     panel.querySelector('button').setAttribute('aria-disabled',String(reading));
     panel.querySelector('[role=status]').textContent=reading ? t('Updating…','正在更新…') :
+      error?.name==='AbortError' ? t('The statistics request timed out. Please try again.','统计请求超时，请点击“刷新统计”重试。') :
+      error?.status===403 && !report ? t('Jekit has no site data available yet. Please check again later.','见客暂未返回本站的访问记录，请稍后刷新。') :
       error ? t('Could not refresh counts. Please try again later.','统计暂时无法更新，请稍后重试。') : '';
     panel.querySelector('.visit-table').innerHTML=current?table():'';
   }
@@ -135,11 +139,11 @@ export function createTraffic({t,date,count,icon,ext}) {
     pending=pending.then(async()=>{
       try {
         report=await (readOnly?request():register());
-        error=false;
+        error=null;
         // A tab left open across midnight should not label yesterday as today.
         clearTimeout(rollover);
         rollover=setTimeout(visit,day-(Date.now()+8*3600000)%day+1000);
-      } catch { error=true; }
+      } catch (err) { error=err; }
       if(readOnly) reading=false;
       draw();
     });

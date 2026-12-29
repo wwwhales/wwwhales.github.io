@@ -1431,7 +1431,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     }
     const page=main.querySelector('.fallback') ? '' :
       ['paper','question'].includes(route) ? route+'/'+section : route;
-    traffic ??= import('./traffic.js?v=20261229-traffic')
+    traffic ??= import('./traffic.js?v=20261229-visits2')
       .then(({createTraffic})=>createTraffic({t,date,count,icon,ext}));
     traffic.then(show=>{
       if(button.isConnected) show(button,$('#visit-detail'),page);
