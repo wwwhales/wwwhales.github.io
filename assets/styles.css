@@ -108,6 +108,56 @@ main { padding-top:32px; outline:none }
 body[data-page=home] main { width:auto; padding-top:0 }
 .footer { padding:19px 0 24px; border-top:1px solid var(--edge); margin-top:35px; font-size:.945rem; color:var(--mute); display:flex; gap:10px 28px; flex-wrap:wrap; justify-content:space-between }
 .footer .dot { padding:0 .75em }
+.footer { align-items:center }
+#visit-counts,.visit-actions,.visit-actions a,.visit-privacy a {
+  display:inline-flex; align-items:center; flex-wrap:wrap; gap:4px 10px;
+}
+#visit-counts,.visit-actions button { min-height:38px; color:var(--link); font-variant-numeric:tabular-nums }
+#visit-counts { margin-block:-6px; max-width:100%; text-align:left }
+#visit-counts span { color:var(--mute) }
+#visit-counts b { color:var(--link); margin-inline-start:2px }
+#visit-counts span+span { padding-inline-start:10px; border-inline-start:1px solid var(--divider); line-height:1.12 }
+#visit-counts .i-chevron { width:15px }
+#visit-counts[aria-expanded=true] .i-chevron { transform:rotate(180deg) }
+#visit-counts:is(:hover,:focus-visible) :is(span,b),.visit-actions button:hover { color:var(--accent) }
+#visit-detail {
+  flex:1 0 100%; min-width:0; display:grid; grid-template-columns: minmax(0,4fr) minmax(0,5fr);
+  align-items:start; gap:12px clamp(24px,6vw,80px); border-top:1px solid var(--line);
+  padding-top:17px; margin-top:5px; font-variant-numeric:tabular-nums;
+}
+#visits-title { font-size:1.27rem; letter-spacing:-.01em }
+.visit-info p { margin-top:7px; max-width:46ch }
+.visit-since { font-weight:600; color:var(--copy) }
+.visit-actions { margin-top:4px; column-gap:20px }
+.visit-actions a,.visit-privacy a { column-gap:4px }
+.visit-actions .icon,.visit-privacy .icon { width:.85em; height:.85em }
+.visit-actions button { font-weight:600 }
+.visit-actions [aria-disabled=true] { cursor:wait; color:var(--mute) }
+#visit-detail [role=status]:not(:empty) { margin-bottom:6px }
+.visit-table table { width:100%; border-collapse:collapse; color:var(--copy); text-align:right }
+.visit-table :is(th,td) { padding:5px 10px; border-bottom:1px solid var(--line) }
+.visit-table th { text-align:left; font-weight:400 }
+.visit-table th+th { text-align:right }
+.visit-table thead th { color:var(--mute); font-weight:600 }
+.visit-table tbody tr:first-child { background:var(--soft); color:var(--link) }
+.visit-table tfoot :is(th,td) { color:var(--heading); border-bottom:0; font-weight:600 }
+.visit-privacy { grid-column:1/-1; border-top:1px solid var(--line); padding-top:10px; font-size:.94em }
+@media (max-width:880px) {
+  #visit-counts,.visit-preview { order:1; flex-basis:100%; margin-block:0 }
+  #visit-detail { order:2; margin-top:0 }
+  .footer { row-gap:5px }
+}
+@media (max-width:700px) {
+  #visit-detail { grid-template-columns:minmax(0,1fr); padding-top:12px; gap:6px }
+  .visit-table :is(th,td) { padding:6px 5px }
+  #visit-counts { min-height:44px; gap:5px 7px }
+  #visit-counts span+span { padding-inline-start:7px }
+  .visit-actions a,.visit-actions button { min-height:40px }
+}
+@media (max-width:380px) {
+  #visit-counts .i-visits { display:none }
+  .visit-actions { column-gap:12px }
+}
 .fallback { padding:35px 0 }
 .fallback p { margin-top:14px }
 .fallback details { margin-block:10px 15px; border-block:1px solid var(--line) }
@@ -233,7 +283,7 @@ select { background:var(--paper); color:var(--ink); padding:6px 13px; border:1px
 .honors li+li { margin-top:6px }
 .review-journals li { padding:10px 0; line-height:1.45; border-bottom:1px solid var(--line) }
 .review-journals i { font-family:var(--serif); color:var(--copy) }
-.review-journals .minor { margin-top:3px }
+.record .review-role { font:600 .98rem/1.5 var(--sans); color:var(--accent); margin:11px 0 0; letter-spacing:0 }
 .contact h2 span { font:400 1.1rem var(--sans); letter-spacing:0 }
 address { font-style:normal; margin-top:13px; line-height:1.65 }
 address span { display:block }

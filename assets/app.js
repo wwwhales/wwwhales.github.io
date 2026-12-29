@@ -51,6 +51,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
   const link = (path, label, cls = '') => `<a href="${esc(routeUrl(path))}" class="${cls}">${label}</a>`;
   const ext = (url, label, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   const icons = {
+    visits:'<path d="M4 20h16M6 16v-4m6 4V4m6 12V8"/>',
     arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
     external:'<path d="M6 18 18 6M7 6h11v11"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.35"/>',
@@ -1003,12 +1004,14 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
       </div>`).join('');
   }
   function reviewerService() {
+    const years=[...new Set(db.service.map(entry=>entry.year))].sort((a,b)=>b-a);
     return `<section id="service">
       ${heading(t('Peer review','同行评审'))}
-      <ul class="review-journals">${db.service.map(v=>{
-        const detail=[v.year,field(v,'description')].filter(Boolean).map(esc).join(' · ');
-        return `<li><span class="sr">${esc(field(v,'role'))} · </span><i lang="en">${esc(v.journal)}</i>${detail?`<div class="minor">${detail}</div>`:''}</li>`;
-      }).join('')}</ul>
+      ${years.map(year=>{
+        const entries=db.service.filter(entry=>entry.year===year);
+        return `<h3 class="review-role"><time datetime="${year}">${year}${t('',' 年')}</time> · ${esc(field(entries[0],'role'))}</h3>
+          <ul class="review-journals">${entries.map(entry=>`<li><i lang="en">${esc(entry.journal)}</i></li>`).join('')}</ul>`;
+      }).join('')}
     </section>`;
   }
   function profileRecord() {
@@ -1416,6 +1419,24 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     button.title=label;
     button.hidden=typeof window.toggleAcademicTheme!=='function';
   }
+  // A network or module failure in the optional counter must never block a page.
+  let traffic;
+  function showTraffic() {
+    const button=$('#visit-counts');
+    if(location.origin!=='https://wwwhales.github.io') {
+      button.replaceWith(Object.assign(document.createElement('span'),{
+        className:'visit-preview',textContent:t('Visitor counts on the live site only','访问统计仅在正式站显示')
+      }));
+      return;
+    }
+    const page=main.querySelector('.fallback') ? '' :
+      ['paper','question'].includes(route) ? route+'/'+section : route;
+    traffic ??= import('./traffic.js?v=20261229-traffic')
+      .then(({createTraffic})=>createTraffic({t,date,count,icon,ext}));
+    traffic.then(show=>{
+      if(button.isConnected) show(button,$('#visit-detail'),page);
+    }).catch(()=>{button.hidden=true;});
+  }
   function chrome() {
     document.documentElement.lang=localeName[lang];
     $('meta[name="description"]').content=field(profile,'name')+' · '+field(profile,'affiliation')+' · '+field(profile,'intro');
@@ -1431,7 +1452,9 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     setMenu(false);
     $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
     $('.footer').innerHTML=`<div>${link('',esc(field(profile,'name')))}${dot}<span>${t('Updated ','更新于 ')}${date(db.site_updated||db.last_updated)}</span></div>
-      <div>${link('contact',t('Contact','联系'))}${dot}${ext(profile.orcid,'ORCID')}${dot}${link('coverage',t('Coverage','报道与解读'))}</div>`;
+      <button type="button" id="visit-counts" aria-expanded="false" aria-controls="visit-detail" hidden></button>
+      <div>${link('contact',t('Contact','联系'))}${dot}${ext(profile.orcid,'ORCID')}${dot}${link('coverage',t('Coverage','报道与解读'))}</div>
+      <section id="visit-detail" aria-labelledby="visits-title" hidden></section>`;
   }
   function remember() {
     if (getKey()!==activeKey) return;
@@ -1499,6 +1522,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
       title+' | '+field(profile,'name');
     $('meta[property="og:title"]').content=document.title;
     document.body.classList.add('is-ready');
+    showTraffic();
     if (focus) main.focus({preventScroll:true});
     const target=!saved && !keep && route==='record' && ['honors','service','education','grants'].includes(section) ? $('#'+section):null;
     function position() {
@@ -1629,7 +1653,7 @@ import {createBibliography,isSelf,matchesRole,position,references} from './publi
     window.addEventListener('hashchange',historyChange);
     render({restore:true});
   }
-  fetch('./data/site.json?v=20261229-authors').then(r=>{
+  fetch('./data/site.json?v=20261229-traffic').then(r=>{
     if (!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
   }).then(init).catch(error=>{

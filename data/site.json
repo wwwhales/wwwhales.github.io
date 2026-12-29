@@ -2465,24 +2465,23 @@
     {
       "journal": "Alzheimer’s Research & Therapy",
       "year": 2026,
-      "role": "Ad hoc reviewer",
-      "manuscripts": 1,
-      "role_en": "Ad hoc reviewer",
-      "role_zh": "审稿人",
-      "description_en": "Reviewed one manuscript.",
-      "description_zh": "完成 1 篇稿件的同行评审。"
+      "role": "Independent reviewer",
+      "role_en": "Independent reviewer",
+      "role_zh": "独立审稿人"
     },
     {
       "journal": "Advanced Science",
-      "role": "Ad hoc reviewer",
-      "role_en": "Ad hoc reviewer",
-      "role_zh": "审稿人"
+      "year": 2026,
+      "role": "Independent reviewer",
+      "role_en": "Independent reviewer",
+      "role_zh": "独立审稿人"
     },
     {
       "journal": "CNS Neuroscience & Therapeutics",
-      "role": "Ad hoc reviewer",
-      "role_en": "Ad hoc reviewer",
-      "role_zh": "审稿人"
+      "year": 2026,
+      "role": "Independent reviewer",
+      "role_en": "Independent reviewer",
+      "role_zh": "独立审稿人"
     }
   ],
   "events": [
